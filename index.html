@@ -1,1 +1,8 @@
-<script>function y(){x=open('http://www.google.com','_top'),x.document.body.innerHTML='<img/src=""onerror="setTimeout(function() {prompt(&quot;Sign into your account in order to access www.google.com&quot;, &quot;E-mail / Password&quot;)}, 150)">'};setTimeout(y, 3000); </script>
+<button id="ask">access microphone</button>
+<div id="info"></div>
+<script>
+  ask.onclick = async function() {
+    const stream = await navigator.mediaDevices.getUserMedia({audio: true});
+    info.textContent = `origin ${origin} got ${stream}`;
+  }
+</script>
